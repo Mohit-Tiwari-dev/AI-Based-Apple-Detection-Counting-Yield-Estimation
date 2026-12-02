@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruitVision | AI Fruit Counting & Yield Estimation</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="sprout"></i>
+                </div>
+                <div>
+                    <h2>FruitVision</h2>
+                    <span>AI Agriculture Platform</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </a>
+
+                <a href="#image-analysis" class="nav-link">
+                    <i data-lucide="image"></i>
+                    Image Analysis
+                </a>
+
+                <a href="#video-analysis" class="nav-link">
+                    <i data-lucide="video"></i>
+                    Video Analysis
+                </a>
+
+                <a href="#yield" class="nav-link">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    Yield Estimation
+                </a>
+
+                <a href="#history" class="nav-link">
+                    <i data-lucide="history"></i>
+                    Analysis History
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    AI System Ready
+                </div>
+                <p>FruitVision v1.0.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-badge">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+                    <div class="profile-icon">M</div>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page-section">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="welcome-tag">AI POWERED AGRICULTURE</span>
+                        <h2>Smart Fruit Counting &<br>Yield Estimation</h2>
+                        <p>Analyze orchard images and videos using computer vision and AI.</p>
+
+                        <div class="welcome-actions">
+                            <a href="#image-analysis" class="btn btn-light">
+                                <i data-lucide="image-plus"></i>
+                                Analyze Image
+                            </a>
+
+                            <a href="#video-analysis" class="btn btn-outline">
+                                <i data-lucide="video"></i>
+                                Analyze Video
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="banner-decoration">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your fruit analysis statistics</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i data-lucide="apple"></i>
+                        </div>
+                        <span>Total Fruits Detected</span>
+                        <h3 id="totalFruits">0</h3>
+                        <small>Across completed analyses</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i data-lucide="scale"></i>
+                        </div>
+                        <span>Estimated Yield</span>
+                        <h3 id="totalYield">0 kg</h3>
+                        <small>Calculated estimated weight</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i data-lucide="scan-search"></i>
+                        </div>
+                        <span>Images Analyzed</span>
+                        <h3 id="totalImages">0</h3>
+                        <small>Completed image analyses</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i data-lucide="video"></i>
+                        </div>
+                        <span>Videos Analyzed</span>
+                        <h3 id="totalVideos">0</h3>
+                        <small>Completed video analyses</small>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Choose what you want to analyze</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+                    <a href="#image-analysis" class="quick-card">
+                        <div class="quick-icon">
+                            <i data-lucide="image-plus"></i>
+                        </div>
+                        <h3>Image Detection</h3>
+                        <p>Upload an image and detect individual fruits.</p>
+                        <span>Start analysis <i data-lucide="arrow-right"></i></span>
+                    </a>
+
+                    <a href="#video-analysis" class="quick-card">
+                        <div class="quick-icon">
+                            <i data-lucide="video"></i>
+                        </div>
+                        <h3>Video Tracking</h3>
+                        <p>Track fruits across video frames and count unique IDs.</p>
+                        <span>Start tracking <i data-lucide="arrow-right"></i></span>
+                    </a>
+
+                    <a href="#yield" class="quick-card">
+                        <div class="quick-icon">
+                            <i data-lucide="calculator"></i>
+                        </div>
+                        <h3>Yield Estimation</h3>
+                        <p>Estimate total fruit weight from detected counts.</p>
+                        <span>View estimation <i data-lucide="arrow-right"></i></span>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- Image Analysis -->
+            <section id="image-analysis" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Image Analysis</h2>
+                        <p>Upload an orchard image to detect and count apples.</p>
+                    </div>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-area" id="imageDropArea">
+                        <i data-lucide="cloud-upload"></i>
+                        <h3>Upload Orchard Image</h3>
+                        <p>Drag and drop your image here or browse files.</p>
+                        <input type="file" id="imageInput" accept=".jpg,.jpeg,.png" hidden>
+                        <button class="btn btn-primary" id="browseImageBtn">Browse Image</button>
+                        <small>Supported formats: JPG, JPEG, PNG</small>
+                    </div>
+
+                    <div id="imagePreviewContainer" class="preview-container" hidden>
+                        <img id="imagePreview" alt="Selected orchard image">
+                        <p id="imageFileName"></p>
+                        <button class="btn btn-primary" id="detectImageBtn">Detect Apples</button>
+                    </div>
+                </div>
+
+                <div id="imageResults" class="result-card" hidden>
+                    <h3>Detection Results</h3>
+                    <div class="result-count">
+                        <span>Total Apples Detected</span>
+                        <strong id="imageCount">0</strong>
+                    </div>
+                    <img id="annotatedImage" alt="Annotated detection result">
+                    <a id="downloadImageBtn" class="btn btn-primary" download>Download Result</a>
+                </div>
+            </section>
+
+            <!-- Video Analysis -->
+            <section id="video-analysis" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Video Analysis</h2>
+                        <p>Upload a video to track and count unique fruits.</p>
+                    </div>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-area" id="videoDropArea">
+                        <i data-lucide="video"></i>
+                        <h3>Upload Orchard Video</h3>
+                        <p>Select a video recorded while moving through an orchard.</p>
+                        <input type="file" id="videoInput" accept=".mp4,.avi,.mov,.mkv" hidden>
+                        <button class="btn btn-primary" id="browseVideoBtn">Browse Video</button>
+                        <small>Supported formats: MP4, AVI, MOV, MKV</small>
+                    </div>
+
+                    <div id="videoPreviewContainer" class="preview-container" hidden>
+                        <video id="videoPreview" controls></video>
+                        <p id="videoFileName"></p>
+                        <button class="btn btn-primary" id="analyzeVideoBtn">Start Tracking</button>
+                    </div>
+                </div>
+
+                <div id="videoResults" class="result-card" hidden>
+                    <h3>Video Tracking Results</h3>
+                    <div class="result-count">
+                        <span>Total Apples Counted</span>
+                        <strong id="videoCount">0</strong>
+                    </div>
+                    <div id="videoSummary"></div>
+                    <a id="downloadVideoBtn" class="btn btn-primary" download>Download Processed Video</a>
+                </div>
+            </section>
+
+            <!-- Yield Estimation -->
+            <section id="yield" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Yield Estimation</h2>
+                        <p>Estimate fruit weight based on the counted apples.</p>
+                    </div>
+                </div>
+
+                <div class="upload-card yield-card">
+                    <label for="yieldCount">Number of apples</label>
+                    <input type="number" id="yieldCount" min="0" placeholder="Enter apple count">
+
+                    <label for="averageWeight">Average weight per apple (grams)</label>
+                    <input type="number" id="averageWeight" min="1" value="150">
+
+                    <button class="btn btn-primary" id="calculateYieldBtn">Calculate Yield</button>
+
+                    <div id="yieldResult" class="yield-result" hidden>
+                        <span>Estimated Total Yield</span>
+                        <h2 id="yieldValue">0 kg</h2>
+                        <p>Based on the average fruit weight entered.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History -->
+            <section id="history" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Analysis History</h2>
+                        <p>Your recent image and video analyses.</p>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <p id="historyEmpty">No analyses yet. Upload an image or video to get started.</p>
+                    <div id="historyList"></div>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2026 FruitVision · AI-Based Fruit Counting and Yield Estimation</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
