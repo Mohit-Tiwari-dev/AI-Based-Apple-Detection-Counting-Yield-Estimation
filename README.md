@@ -19,7 +19,10 @@ Users can upload an apple image or video through a web interface. The system det
 ![Apple Tracking](demo/images/apple_detection_2.jpg)
 
 ### Video Demonstration
-Watch the project demo videos in the demo/videos folder.
+Watch the system detecting and tracking apples in orchard videos:
+
+- [▶ Apple Tracking Demo 1](demo/videos/apple_tracking_1.mp4)
+- [▶ Apple Tracking Demo 2](demo/videos/apple_tracking_2.mp4)
 
 ## 🎯 Objectives
 
